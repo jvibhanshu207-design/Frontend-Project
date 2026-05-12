@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibhanshu Jain | Aspiring Data Scientist</title>
+    <style>
+        :root{
+            --bg:#f5f7fb;
+            --nav-start:#0f1724; /* deep navy */
+            --nav-end:#16213e;   /* indigo */
+            --accent:#4a90e2;    /* blue */
+            --accent-2:#ff6b6b;  /* coral */
+            --card:#ffffff;
+            --muted:#6b7280;
+            --glass: rgba(255,255,255,0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #111827;
+            background: var(--bg);
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(90deg,var(--nav-start),var(--nav-end));
+            color: white;
+            padding: 0.8rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 6px 20px rgba(12,18,34,0.25);
+            backdrop-filter: blur(6px);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            background: linear-gradient(90deg,var(--accent),var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.95);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: background 0.25s, transform 0.15s;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-2px);
+        }
+
+        /* Highlight current / special */
+        nav a.cta-nav{
+            background: linear-gradient(90deg,var(--accent),var(--accent-2));
+            box-shadow: 0 6px 18px rgba(74,144,226,0.18);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg,#091029 0%, #0b1220 40%, #0f1724 100%);
+            color: white;
+            padding: 140px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after{
+            content:'';
+            position:absolute;
+            right:-120px;
+            top:-80px;
+            width:420px;
+            height:420px;
+            background: radial-gradient(circle at 30% 30%, rgba(74,144,226,0.15), transparent 40%), radial-gradient(circle at 70% 70%, rgba(255,107,107,0.08), transparent 30%);
+            transform: rotate(25deg);
+            pointer-events:none;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero .title {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            max-width: 760px;
+            margin: 0 auto 28px;
+            opacity: 0.95;
+            color: rgba(255,255,255,0.9);
+            animation: fadeIn 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero .cta-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            animation: fadeIn 0.8s ease-out 0.6s backwards;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.25s;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg,var(--accent),var(--accent-2));
+            color: white;
+            box-shadow: 0 10px 30px rgba(74,144,226,0.15);
+        }
+
+        .btn-primary:hover { transform: translateY(-4px); }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.12);
+        }
+
+        /* Sections */
+        section { padding: 80px 20px; }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 40px; color: #0f1724; position: relative; }
+        .section-title::after{ content:''; display:block; width:72px; height:4px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); margin:12px auto 0; border-radius:2px; }
+
+        /* About Section */
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+        .about-text { font-size: 1.05rem; line-height: 1.8; color: #0f1724; }
+        .about-text h3{ color: var(--accent); margin-bottom: 12px; }
+
+        .about-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+        .stat-card{ background:var(--card); padding:22px; border-radius:12px; box-shadow: 0 10px 30px rgba(15,23,36,0.06); text-align:center; }
+        .stat-card h4{ font-size:1.6rem; color:var(--accent); }
+        .stat-card p{ color:var(--muted); }
+
+        /* Skills */
+        #skills{ background:transparent; }
+        .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
+        .skill-card{ background:linear-gradient(180deg, rgba(255,255,255,0.95), var(--card)); padding:24px; border-radius:12px; border-left:6px solid var(--accent); }
+
+        /* Projects */
+        #projects{ background: #ffffff; }
+        .projects-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+        .project-card{ background: linear-gradient(180deg, rgba(250,250,255,0.9), #fff); padding:20px; border-radius:12px; box-shadow: 0 12px 30px rgba(12,18,34,0.06); transition: transform 0.25s, box-shadow 0.25s; border-left:6px solid var(--accent-2); }
+        .project-card:hover{ transform: translateY(-8px); box-shadow:0 20px 45px rgba(12,18,34,0.1); }
+        .project-card h4{ margin-bottom:8px; color:#0f1724; }
+        .project-card p{ color:var(--muted); font-size:0.95rem; margin-bottom:12px; }
+        .project-tags{ display:flex; gap:8px; flex-wrap:wrap; }
+        .tag{ font-size:0.8rem; padding:6px 10px; border-radius:999px; background: linear-gradient(90deg,var(--accent), rgba(74,144,226,0.12)); color:#0f1724; font-weight:600; }
+
+        /* Certifications */
+        #certifications{ background: linear-gradient(180deg,#fbfdff,#ffffff); }
+        .cert-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+        .cert-card{ background:var(--card); padding:18px; border-radius:12px; box-shadow: 0 8px 22px rgba(12,18,34,0.06); display:flex; gap:12px; align-items:center; }
+        .cert-badge{ width:56px; height:56px; border-radius:10px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); display:flex; align-items:center; justify-content:center; color:white; font-weight:800; }
+        .cert-info h4{ font-size:1rem; margin-bottom:6px; }
+        .cert-info p{ color:var(--muted); font-size:0.9rem; }
+
+        /* Education */
+        .education-card{ background: linear-gradient(180deg,#fff,#fbfdff); padding:34px; border-radius:12px; box-shadow: 0 12px 30px rgba(12,18,34,0.06); max-width:820px; margin:0 auto; }
+
+        /* Contact */
+        #contact{ background: linear-gradient(90deg,#0f1724,#0b1220); color:white; }
+        #contact .section-title{ color:white; }
+        #contact .section-title::after{ background: white; }
+        .contact-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:20px; max-width:920px; margin:0 auto; }
+        .contact-card{ background: rgba(255,255,255,0.04); padding:26px; border-radius:12px; text-align:center; }
+        .contact-card h3{ color:var(--accent); margin-bottom:8px; }
+        .contact-card a{ color:white; text-decoration:none; font-size:1rem; }
+
+        /* Footer */
+        footer{ background: #081022; color: rgba(255,255,255,0.85); text-align:center; padding:26px 20px; }
+
+        /* Animations */
+        @keyframes fadeInDown { from { opacity:0; transform: translateY(-20px);} to { opacity:1; transform: translateY(0);} }
+        @keyframes fadeInUp { from { opacity:0; transform: translateY(20px);} to { opacity:1; transform: translateY(0);} }
+        @keyframes fadeIn { from { opacity:0;} to { opacity:1;} }
+
+        /* Responsive */
+        @media (max-width: 900px){
+            .about-content{ grid-template-columns: 1fr; }
+            .hero h1{ font-size:2.2rem; }
+            nav ul{ gap:12px; }
+        }
+
+        @media (max-width:480px){
+            nav .container{ padding: 0 12px; }
+            .hero{ padding-top:120px; }
+            .project-card{ padding:16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">VJ</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a class="cta-nav" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Vibhanshu Jain</h1>
+        <p class="title">Aspiring Data Scientist</p>
+        <p>Passionate about leveraging data to drive insights and solve real-world problems. Currently building a strong foundation in programming, algorithms, and data structures.</p>
+        <div class="cta-buttons">
+            <a href="#contact" class="btn btn-primary">Get In Touch</a>
+            <a href="#projects" class="btn btn-secondary">View Projects</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Hello! I'm Vibhanshu</h3>
+                    <p>I'm a first-year student at Chitkara University with a strong passion for Data Science and technology. My journey in tech began with learning programming languages and data structures, and I'm continuously expanding my knowledge in the field of data analytics and machine learning.</p>
+                    <p>I believe in the power of data to transform businesses and improve lives. With a solid foundation in Python, Java, and web technologies, I'm preparing myself to tackle complex data challenges and contribute meaningfully to the tech industry.</p>
+                    <p>As I progress through my academic journey, I'm eager to work on real-world projects, collaborate with like-minded individuals, and continuously learn emerging technologies in the data science domain.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <h4>2025-2029</h4>
+                        <p>Academic Journey</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>5+</h4>
+                        <p>Technical Skills</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>100%</h4>
+                        <p>Dedication</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>∞</h4>
+                        <p>Learning Mindset</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Programming Languages</h3>
+                    <ul class="skill-list">
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C++</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Data Structures & Algorithms</h3>
+                    <ul class="skill-list">
+                        <li>Studying DSA in Java</li>
+                        <li>Problem Solving</li>
+                        <li>Algorithmic Thinking</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Web Technologies</h3>
+                    <ul class="skill-list">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>Responsive Design</li>
+                        <li>BootStrap</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Data Science Future Goal</h3>
+                    <ul class="skill-list">
+                        <li>Data Analysis</li>
+                        <li>Statistical Methods</li>
+                        <li>Machine Learning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section (sample projects - change later) -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h4>1) Movie Recommendation System</h4>
+                    <p>A collaborative filtering based recommender that suggests movies using user ratings and content features. Built with Python, pandas, and scikit-learn.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">ML</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h4>2) COVID-19 Data Dashboard</h4>
+                    <p>Interactive dashboard visualizing cases and trends with filtering by region and date. Implemented using Dash and Plotly.</p>
+                    <div class="project-tags">
+                        <span class="tag">Dash</span>
+                        <span class="tag">Plotly</span>
+                        <span class="tag">Visualization</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h4>3) Spam Classifier</h4>
+                    <p>Text classification pipeline to detect spam messages using TF-IDF and Logistic Regression with evaluation metrics and confusion matrix.</p>
+                    <div class="project-tags">
+                        <span class="tag">NLP</span>
+                        <span class="tag">scikit-learn</span>
+                        <span class="tag">Model Eval</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h4>4) Personal Portfolio Website</h4>
+                    <p>Responsive single-page portfolio (this site). Built with HTML, CSS and vanilla JS — optimized for performance and accessibility.</p>
+                    <div class="project-tags">
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section (sample certifications - editable) -->
+    <section id="certifications">
+        <div class="container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-badge">ML</div>
+                    <div class="cert-info">
+                        <h4>Infosys (HTML-The Language)</h4>
+                        <p>Introductory course covering supervised learning, regression, and classification. (Sample)</p>
+                        <!-- <img src="image copy 2.png" alt="My Certificate"> -->
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">DS</div>
+                    <div class="cert-info">
+                        <h4>Data Science Professional (IBM)</h4>
+                        <p>Specialization covering Python, data analysis and visualization. (Sample)</p>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">PY</div>
+                    <div class="cert-info">
+                        <h4>Python for Everybody</h4>
+                        <p>Comprehensive Python programming certificate with project-based assessments. (Sample)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-card">
+                <h3>Bachelor's Degree in Computer Science</h3>
+                <p class="university">Chitkara University</p>
+                <p class="duration">2025 - 2029</p>
+                <p>Currently pursuing my undergraduate degree with a focus on Data Science, Software Development, and Computer Science fundamentals. Building a strong foundation in programming, algorithms, data structures, and modern technologies to prepare for a career in the tech industry.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Email</h3>
+                    <a href="mailto:jvibhanshu207@gmail.com">jvibhanshu207@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <h3>Phone</h3>
+                    <a href="tel:+919817195063">+91 98171 95063</a>
+                </div>
+                <div class="contact-card">
+                    <h3>Location</h3>
+                    <p>Punjab, India</p>
+                </div>
+                            <div class="contact-card">
+                    <h3>LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/vibhanshu-jain-b6b7b8361" target="_blank" style="display:inline-block; padding:10px 18px; border-radius:50px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; font-weight:600; box-shadow:0 6px 18px rgba(74,144,226,0.25); transition:0.3s;">
+                        Visit My LinkedIn →
+                    </a>
+                <div class="contact-card">
+                    <h3>GitHub</h3>
+                    <a href="https://github.com/jvibhanshu207-design" target="_blank" style="display:inline-block; padding:10px 18px; border-radius:50px; background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:white; font-weight:600; box-shadow:0 6px 18px rgba(74,144,226,0.25); transition:0.3s;">Visit My GitHub →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Vibhanshu Jain. All rights reserved.</p>
+            <p>Aspiring Data Scientist | Building the Future with Data</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 80) {
+                nav.style.boxShadow = '0 10px 30px rgba(12,18,34,0.25)';
+            } else {
+                nav.style.boxShadow = '0 6px 20px rgba(12,18,34,0.15)';
+            }
+        });
+    </script>
+</body>
+</html>
